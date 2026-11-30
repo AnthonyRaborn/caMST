@@ -35,17 +35,17 @@
 #'     nAvailable = NULL, cbControl = NULL, cbGroup = NULL)
 #' )
 #'
-#' # Preview in the viewer (opens an external viewer, so interactive use only)
+#' # Rendering an animation is slow (and previewing opens an external viewer),
+#' # so these calls are only run in interactive sessions
 #' if (interactive()) {
+#'   # Preview in the viewer
 #'   theta_trajectory_animate(catResult, person = 1)
-#' }
 #'
-#' # Save to file
-#' theta_trajectory_animate(catResult, person = 1,
-#'   file = file.path(tempdir(), "trajectory.gif"))
+#'   # Save to file
+#'   theta_trajectory_animate(catResult, person = 1,
+#'     file = file.path(tempdir(), "trajectory.gif"))
 #'
-#' # Adjust animation speed
-#' if (interactive()) {
+#'   # Adjust animation speed
 #'   theta_trajectory_animate(catResult, person = 1,
 #'     transition_length = 1, state_length = 2, fps = 5)
 #' }

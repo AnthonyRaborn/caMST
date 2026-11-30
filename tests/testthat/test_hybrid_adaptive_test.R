@@ -39,6 +39,7 @@ test_that("HAT class can be constructed and shown", {
 # --- Snapshot test: reproducibility ---
 
 test_that("hybrid_adaptive_test produces expected results", {
+  skip_on_cran() # slow
   results <- hybrid_adaptive_test(
     response_matrix = example_responses[1:2, ],
     cat_item_bank = cat_bank,
@@ -62,6 +63,7 @@ test_that("hybrid_adaptive_test produces expected results", {
 # --- Transition matrix: auto-append vs explicit CAT module ---
 
 test_that("MST-only and full transition matrices produce identical results", {
+  skip_on_cran() # slow
   full_tm <- cbind(example_transition_matrix, c(0, 0, 0, 0, 1, 1, 1))
   full_tm <- rbind(full_tm, rep(0, 8))
 
@@ -91,6 +93,7 @@ test_that("MST-only and full transition matrices produce identical results", {
 })
 
 test_that("stored transition matrix always includes the CAT module", {
+  skip_on_cran() # slow
   results <- hybrid_adaptive_test(
     response_matrix = example_responses[1:2, ],
     cat_item_bank = cat_bank,
@@ -155,6 +158,7 @@ test_that("n_stages = 2 works (one MST module then CAT)", {
 # --- Structural invariants ---
 
 test_that("modules.seen last column is always the CAT module", {
+  skip_on_cran() # slow
   results <- hybrid_adaptive_test(
     response_matrix = example_responses,
     cat_item_bank = cat_bank,
@@ -201,6 +205,7 @@ test_that("final_theta_method defaults to method and can be overridden", {
 })
 
 test_that("items and responses matrices have consistent dimensions", {
+  skip_on_cran() # slow
   results <- hybrid_adaptive_test(
     response_matrix = example_responses[1:2, ],
     cat_item_bank = cat_bank,

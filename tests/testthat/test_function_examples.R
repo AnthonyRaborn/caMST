@@ -133,6 +133,7 @@ test_that("mixed_adaptive_test produces expected results", {
 })
 
 test_that("mixed_adaptive_test honors a non-default module_select criterion", {
+  skip_on_cran() # slow
   resultsMFI <-
     mixed_adaptive_test(
       response_matrix = example_responses[1:2, ],

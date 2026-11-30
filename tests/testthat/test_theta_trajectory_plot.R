@@ -59,6 +59,7 @@ test_that("MST result plots with a step geom for the module segment", {
 })
 
 test_that("MAT and HAT results (mixed CAT+MST segments) plot without error", {
+  skip_on_cran() # slow
   mat_result = make_small_mat_result()
   expect_no_error(p_mat <- theta_trajectory_plot(mat_result, person = 1))
   expect_s3_class(p_mat, "ggplot")

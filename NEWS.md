@@ -71,8 +71,9 @@ plotting.
   - Removed `:::` from the examples of internal functions, replaced
     `\dontrun{}` with `\donttest{}`, and changed examples and the vignette
     to write files only to `tempdir()`.
-  - Guarded the `theta_trajectory_animate()` viewer examples with
-    `if (interactive())` so running examples never opens an external viewer.
+  - Guarded the `theta_trajectory_animate()` rendering examples with
+    `if (interactive())` so running examples is fast and never opens an
+    external viewer.
   - Declared `stats` and `utils` in `Imports`.
 
 ## Removed
@@ -87,6 +88,8 @@ plotting.
     incompatibility introduced by vendoring GPL-licensed `mstR` code.
 
 ## Testing
+  - Slow tests are skipped on CRAN (`testthat::skip_on_cran()`); they still
+    run locally via `devtools::test()` and in GitHub Actions.
   - Substantially increased test coverage (from roughly 50% to roughly
     88%).
 

@@ -43,6 +43,7 @@ test_that("MST trajectory only updates at the last item of each module", {
 })
 
 test_that("MAT trajectory has a CAT segment then an MST segment", {
+  skip_on_cran() # slow
   result = make_small_mat_result()
   traj = reconstruct_theta_trajectory(result, 1)
 
@@ -59,6 +60,7 @@ test_that("MAT trajectory has a CAT segment then an MST segment", {
 })
 
 test_that("HAT trajectory has an MST segment then a CAT segment (reversed order)", {
+  skip_on_cran() # slow
   result = make_small_hat_result()
   traj = reconstruct_theta_trajectory(result, 1)
 
