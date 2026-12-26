@@ -1,3 +1,5 @@
+# caMST (development version)
+
 # Package v1.0.0
 
 This release removes the dependency on the archived `mstR` package (the
